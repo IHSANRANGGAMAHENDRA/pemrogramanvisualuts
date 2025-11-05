@@ -1,0 +1,68 @@
+@model VapeStore.Models.Produk
+@{
+    ViewData["Title"] = "Tambah Menu - PlanetCoffeeShop";
+}
+
+<h2 class="coffee-title mb-4">Tambah Menu</h2>
+
+<div class="form-card">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="NamaProduk" class="form-label"></label>
+            <input asp-for="NamaProduk" class="form-control" required />
+            <span asp-validation-for="NamaProduk" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Kategori" class="form-label">Kategori</label>
+            <select asp-for="Kategori" class="form-control" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Espresso">Espresso</option>
+                <option value="Latte">Latte</option>
+                <option value="Cappuccino">Cappuccino</option>
+                <option value="Mocha">Mocha</option>
+                <option value="Americano">Americano</option>
+                <option value="Frappuccino">Frappuccino</option>
+                <option value="Tea">Tea</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Snack">Snack</option>
+                <option value="Food">Food</option>
+            </select>
+            <span asp-validation-for="Kategori" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Harga" class="form-label"></label>
+            <input asp-for="Harga" class="form-control" type="number" required />
+            <span asp-validation-for="Harga" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Stok" class="form-label"></label>
+            <input asp-for="Stok" class="form-control" type="number" required />
+            <span asp-validation-for="Stok" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Brand" class="form-label"></label>
+            <input asp-for="Brand" class="form-control" />
+            <span asp-validation-for="Brand" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="GambarUrl" class="form-label">URL Gambar</label>
+            <input asp-for="GambarUrl" class="form-control" type="url" placeholder="https://example.com/image.jpg" />
+            <small class="text-muted">Masukkan URL gambar produk</small>
+            <span asp-validation-for="GambarUrl" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Deskripsi" class="form-label"></label>
+            <textarea asp-for="Deskripsi" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Deskripsi" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">Simpan</button>
+            <a asp-action="Index" class="btn btn-cancel">Kembali</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

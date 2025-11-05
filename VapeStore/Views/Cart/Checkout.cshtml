@@ -1,0 +1,45 @@
+@model VapeStore.Models.CartViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h2 class="coffee-title mb-4">Checkout</h2>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="checkout-card">
+            <h4>Informasi Pengiriman</h4>
+            <form asp-action="ProcessCheckout" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Alamat Pengiriman</label>
+                    <textarea name="alamat" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Catatan (Opsional)</label>
+                    <textarea name="notes" class="form-control" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-checkout">Proses Pesanan</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="cart-summary">
+            <h4>Ringkasan Pesanan</h4>
+            <div class="checkout-items-list">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="checkout-item">
+                        <span>@item.NamaProduk x @item.Quantity</span>
+                        <span>Rp @item.SubTotal.ToString("N0")</span>
+                    </div>
+                }
+            </div>
+            <hr />
+            <div class="summary-total">
+                <span>Total:</span>
+                <span class="coffee-title">Rp @Model.Total.ToString("N0")</span>
+            </div>
+        </div>
+    </div>
+</div>
+

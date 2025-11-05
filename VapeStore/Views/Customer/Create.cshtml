@@ -1,0 +1,39 @@
+@model VapeStore.Models.Customer
+@{
+    ViewData["Title"] = "Tambah Pelanggan";
+}
+
+<h2 class="neon-text mb-4">Tambah Pelanggan</h2>
+
+<div class="form-card">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Nama" class="form-label"></label>
+            <input asp-for="Nama" class="form-control" required />
+            <span asp-validation-for="Nama" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" type="email" class="form-control" required />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NoTelp" class="form-label"></label>
+            <input asp-for="NoTelp" class="form-control" required />
+            <span asp-validation-for="NoTelp" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Alamat" class="form-label"></label>
+            <textarea asp-for="Alamat" class="form-control" rows="3" required></textarea>
+            <span asp-validation-for="Alamat" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">Simpan</button>
+            <a asp-action="Index" class="btn btn-cancel">Kembali</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

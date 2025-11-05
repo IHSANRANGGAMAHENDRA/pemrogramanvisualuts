@@ -1,0 +1,33 @@
+@model VapeStore.Models.Customer
+@{
+    ViewData["Title"] = "Hapus Pelanggan";
+}
+
+<h2 class="coffee-title mb-4">Hapus Pelanggan</h2>
+
+<div class="form-card">
+    <h3>Yakin ingin menghapus pelanggan ini?</h3>
+
+    <div class="customer-delete-info">
+        <div class="mb-3">
+            <strong>Nama:</strong> @Model.Nama
+        </div>
+        <div class="mb-3">
+            <strong>Email:</strong> @Model.Email
+        </div>
+        <div class="mb-3">
+            <strong>No. Telepon:</strong> @Model.NoTelp
+        </div>
+        <div class="mb-3">
+            <strong>Alamat:</strong> @Model.Alamat
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-delete">Hapus</button>
+            <a asp-action="Index" class="btn btn-cancel">Batal</a>
+        </div>
+    </form>
+</div>

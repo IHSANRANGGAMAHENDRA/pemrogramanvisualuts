@@ -1,0 +1,104 @@
+@model IEnumerable<VapeStore.Models.Produk>
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@{
+    ViewData["Title"] = "Menu Coffee Shop";
+    var isAdmin = (await AuthorizationService.AuthorizeAsync(User, "Admin")).Succeeded;
+}
+
+<div class="produk-header mb-4">
+    <h2 class="coffee-title">Menu Coffee Shop</h2>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-admin"><i class="bi bi-plus-circle"></i> Tambah Menu</a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4 produk-grid">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="produk-card">
+                <div class="produk-image-wrapper">
+                    @if (!string.IsNullOrEmpty(item.GambarUrl))
+                    {
+                        <img src="@item.GambarUrl" alt="@item.NamaProduk" class="produk-image" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/400x400?text=@item.NamaProduk" alt="@item.NamaProduk" class="produk-image" />
+                    }
+                    <div class="produk-badge">@item.Kategori</div>
+                    @if (item.Stok > 0)
+                    {
+                        <span class="stok-badge in-stock">In Stock</span>
+                    }
+                    else
+                    {
+                        <span class="stok-badge out-stock">Out of Stock</span>
+                    }
+                </div>
+                <div class="produk-card-body">
+                    <h5 class="produk-title">@item.NamaProduk</h5>
+                    <p class="produk-brand"><strong>Brand:</strong> @item.Brand</p>
+                    <p class="produk-desc">@(item.Deskripsi?.Length > 100 ? item.Deskripsi.Substring(0, 100) + "..." : item.Deskripsi)</p>
+                    <div class="produk-footer">
+                        <div class="produk-price">Rp @item.Harga.ToString("N0")</div>
+                        <div class="produk-stok">Stok: @item.Stok</div>
+                    </div>
+                    <div class="produk-actions">
+                        @if (User?.Identity?.IsAuthenticated ?? false)
+                        {
+                            @if (item.Stok > 0)
+                            {
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                    <input type="hidden" name="produkId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-add-to-cart">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                </form>
+                            }
+                            @if (isAdmin)
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-edit">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-delete">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-login-first">Login to Buy</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+                        <p class="text-muted">Belum ada menu. @if (isAdmin) { <a asp-action="Create">Tambah menu pertama</a> }</p>
+    </div>
+}

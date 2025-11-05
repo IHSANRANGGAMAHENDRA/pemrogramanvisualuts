@@ -1,0 +1,36 @@
+@model VapeStore.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register - PlanetCoffeeShop";
+}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="form-card">
+            <h2 class="coffee-title text-center mb-4">☕ Daftar Akun</h2>
+            <form asp-action="Register" method="post">
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning">Daftar</button>
+                    <a asp-action="Login" class="btn btn-primary">Sudah punya akun? Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

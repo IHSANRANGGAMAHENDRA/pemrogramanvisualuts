@@ -1,0 +1,75 @@
+@model IEnumerable<VapeStore.Models.Customer>
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@{
+    ViewData["Title"] = "Daftar Customer";
+    var isAdmin = (await AuthorizationService.AuthorizeAsync(User, "Admin")).Succeeded;
+}
+
+<div class="customer-header mb-4">
+    <h2 class="coffee-title">Daftar Customer</h2>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-admin"><i class="bi bi-plus-circle"></i> Tambah Pelanggan</a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4 customer-grid">
+    @foreach (var customer in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="customer-card">
+                <div class="customer-card-header">
+                    <div class="customer-avatar">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h5 class="customer-name">@customer.Nama</h5>
+                </div>
+                <div class="customer-card-body">
+                    <div class="customer-info-item">
+                        <i class="bi bi-envelope"></i>
+                        <span>@customer.Email</span>
+                    </div>
+                    <div class="customer-info-item">
+                        <i class="bi bi-telephone"></i>
+                        <span>@customer.NoTelp</span>
+                    </div>
+                    <div class="customer-info-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>@customer.Alamat</span>
+                    </div>
+                </div>
+                @if (isAdmin)
+                {
+                    <div class="customer-card-footer">
+                        <a asp-action="Edit" asp-route-id="@customer.Id" class="btn btn-edit">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@customer.Id" class="btn btn-delete">
+                            <i class="bi bi-trash"></i> Hapus
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <div class="empty-state">
+            <i class="bi bi-people"></i>
+            <p class="text-muted">Belum ada customer. @if (isAdmin) { <a asp-action="Create">Tambah customer pertama</a> }</p>
+        </div>
+    </div>
+}
